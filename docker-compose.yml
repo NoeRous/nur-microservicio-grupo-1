@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+
+  # ---------------- Microservicio Usuarios ----------------
+
+  # ---------------- Microservicio Pedidos ----------------
+
+  # ---------------- Microservicio Delivery ----------------
+  delivery:
+    build: ./delivery-microservice_nur
+    container_name: ms_delivery
+    ports:
+      - "3001:3000"
+    environment:
+      - PORT=3000
+      - DB_HOST=db_delivery
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASS=123456
+      - DB_NAME=delivery
+    depends_on:
+      #- pedidos
+      - db_delivery
+    restart: always
+
+  # ---------------- Base de datos Delivery ----------------
+  db_delivery:
+    image: postgres:16
+    container_name: db_delivery
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: delivery
+    volumes:
+      - db_delivery_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  db_delivery_data:
